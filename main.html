@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASquare Technologies | Analytics & AI Training</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #0a0a0a;
+            --secondary-bg: #121212;
+            --card-bg: rgba(18, 18, 18, 0.7);
+            --primary-pink: #ff2a6d;
+            --primary-blue: #05d9e8;
+            --accent-pink: #ff4d8d;
+            --accent-blue: #58f9ff;
+            --text-light: #ffffff;
+            --text-gray: #cccccc;
+            --border-glow: 0 0 10px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            position: relative;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(5, 217, 232, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 42, 109, 0.05) 0%, transparent 20%);
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="rgba(5,217,232,0.03)" stroke-width="0.5"/></svg>');
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        /* Code Rain Animation */
+        .code-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .code-letter {
+            position: absolute;
+            top: -20px;
+            color: var(--primary-blue);
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            text-shadow: 0 0 5px var(--primary-blue);
+            user-select: none;
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            to { transform: translateY(100vh); }
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 42, 109, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        nav.container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-container img {
+            height: 50px;
+            filter: drop-shadow(0 0 8px var(--primary-blue));
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 16px;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+        }
+        
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-pink), var(--primary-blue));
+            transition: var(--transition);
+        }
+        
+        .nav-links li a:hover {
+            color: var(--primary-blue);
+        }
+        
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--primary-pink);
+            color: var(--text-light);
+            font-size: 24px;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .menu-toggle:hover {
+            background: rgba(255, 42, 109, 0.2);
+            box-shadow: 0 0 10px var(--primary-pink);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding-top: 150px;
+            padding-bottom: 100px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Updated hero gradient - center light source */
+            background: radial-gradient(
+                ellipse at center, 
+                rgba(255, 42, 109, 0.15) 0%, 
+                rgba(5, 217, 232, 0.15) 40%,
+                rgba(10, 10, 10, 0) 70%
+            );
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .hero-top h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--primary-pink), var(--primary-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .hero-top p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            max-width: 800px;
+            margin: 0 auto 20px;
+            line-height: 1.6;
+        }
+        
+        .hero-content h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            margin: 40px 0 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, var(--primary-pink), var(--primary-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(255, 42, 109, 0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(90deg, var(--primary-pink), var(--primary-blue));
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-blue));
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .cta-button:hover::before {
+            opacity: 1;
+        }
+        
+        .cta-button:hover {
+            box-shadow: 0 0 20px var(--primary-blue), 0 0 30px var(--primary-pink);
+            transform: translateY(-3px);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            position: relative;
+            background: var(--secondary-bg);
+            border-top: 1px solid rgba(255, 42, 109, 0.1);
+            border-bottom: 1px solid rgba(5, 217, 232, 0.1);
+        }
+        
+        /* Features gradient - top-left light source */
+        .features::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(
+                circle at 0% 0%,
+                rgba(255, 42, 109, 0.15) 0%,
+                transparent 40%
+            );
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, var(--primary-pink), var(--primary-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            max-width: 800px;
+            margin: 0 auto 50px;
+            line-height: 1.6;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-pink), var(--primary-blue));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+        
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 42, 109, 0.3);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary-blue);
+            text-shadow: 0 0 10px var(--primary-blue);
+        }
+        
+        .feature-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+        
+        .feature-card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+        
+        /* Tools Section */
+        .tools {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        /* Tools gradient - bottom-right light source */
+        .tools::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(
+                circle at 100% 100%,
+                rgba(5, 217, 232, 0.15) 0%,
+                transparent 40%
+            );
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .tool-item {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 25px 15px;
+            text-align: center;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+        
+        .tool-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border-color: rgba(5, 217, 232, 0.3);
+        }
+        
+        .tool-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+            text-shadow: 0 0 8px var(--primary-blue);
+        }
+        
+        .tool-item h4 {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+        
+        /* Placement Partners */
+        .placement-partners {
+            padding: 80px 0;
+            background: var(--secondary-bg);
+            border-top: 1px solid rgba(5, 217, 232, 0.1);
+            border-bottom: 1px solid rgba(255, 42, 109, 0.1);
+            position: relative;
+        }
+        
+        /* Placement gradient - top-right light source */
+        .placement-partners::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(
+                circle at 100% 0%,
+                rgba(255, 42, 109, 0.15) 0%,
+                transparent 40%
+            );
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            align-items: center;
+            max-width: 1000px;
+            margin: 50px auto 0;
+        }
+        
+        .partner-item {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100px;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+        
+        .partner-item:hover {
+            transform: scale(1.05);
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 20px rgba(5, 217, 232, 0.2);
+        }
+        
+        .partner-logo {
+            max-width: 100%;
+            max-height: 60px;
+            filter: grayscale(100%) brightness(150%);
+            transition: var(--transition);
+        }
+        
+        .partner-item:hover .partner-logo {
+            filter: grayscale(0%) brightness(100%);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        /* Testimonials gradient - bottom-left light source */
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(
+                circle at 0% 100%,
+                rgba(5, 217, 232, 0.15) 0%,
+                transparent 40%
+            );
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .slider-container {
+            max-width: 1200px;
+            margin: 50px auto 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease;
+            width: calc(250px * 14); /* Double the content for infinite loop */
+        }
+        
+        .testimonial-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 0 15px;
+            width: 250px;
+            flex-shrink: 0;
+            text-align: center;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 42, 109, 0.3);
+        }
+        
+        .testimonial-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 3px solid var(--primary-blue);
+            box-shadow: 0 0 15px var(--primary-blue);
+        }
+        
+        .testimonial-text {
+            color: var(--text-gray);
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .testimonial-role {
+            color: var(--primary-blue);
+            font-size: 0.9rem;
+        }
+        
+        /* Courses Section */
+        .page-content {
+            display: none;
+            padding: 120px 0 80px;
+        }
+        
+        .page-content.active {
+            display: block;
+        }
+        
+        /* Contact Form */
+        form input, form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(10, 10, 10, 0.5);
+            color: var(--text-light);
+            font-family: 'Exo 2', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        form input:focus, form textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 10px var(--primary-blue);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #080808;
+            color: var(--text-gray);
+            padding: 60px 0 0;
+            font-family: 'Exo 2', sans-serif;
+            border-top: 1px solid rgba(255, 42, 109, 0.1);
+            position: relative;
+        }
+        
+        /* Footer gradient - center light source */
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(
+                ellipse at center, 
+                rgba(5, 217, 232, 0.1) 0%, 
+                rgba(255, 42, 109, 0.1) 40%,
+                transparent 70%
+            );
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        footer .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            color: var(--text-light);
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-pink), var(--primary-blue));
+        }
+        
+        .footer-section p, .footer-section a {
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-section a:hover {
+            color: var(--primary-blue);
+            transform: translateX(5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                flex-direction: column;
+                background: rgba(10, 10, 10, 0.95);
+                width: 300px;
+                height: calc(100vh - 80px);
+                padding: 40px 20px;
+                transition: var(--transition);
+                backdrop-filter: blur(10px);
+                border-left: 1px solid rgba(255, 42, 109, 0.2);
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding-top: 120px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-top h2 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .logo-container img {
+                height: 40px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-top h2 {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .cta-button {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+            
+            .logo-container img {
+                height: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Code Rain Animation -->
+    <div class="code-rain" id="codeRain"></div>
+
+    <header>
+        <nav class="container">
+            <div class="logo-container">
+                <img src="C:\Users\Dell\Desktop\asquare\Asquare logo-02.png" 
+                     alt="ASquare Technologies Logo"
+                     style="height: 100px; width: auto;">
+            </div>
+            
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('courses')">Courses</a></li>
+                <li><a href="#" onclick="showPage('about')">About</a></li>
+                <li><a href="#" onclick="showPage('blog')">Blog</a></li>
+                <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Page -->
+        <div id="home" class="page-content active">
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-top">
+                        <h2>Step Into Your Next Chapter</h2>
+                        <p>Welcome to Our Cutting-Edge Programs in Analytics, Data Science & Generative AI</p>
+                        <p>Empower Your Career with Future-Ready Skills – Designed for Fresh Graduates & Working Professionals</p>
+                    </div>
+                    
+                    <div class="hero-content">
+                        <h1>BETTER LEARNING FUTURE WITH US</h1>
+                        <p class="hero-subtitle">Best Analytics Training Institute In Kochi<br>Driving Success through Skill-Based Learning</p>
+                        <a href="#" class="cta-button" onclick="showPage('courses')">Explore Courses</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="features">
+                <div class="container">
+                    <h2 class="section-title">Why Choose ASquare Technologies?</h2>
+                    <p class="section-subtitle">We offer expert-led programs in Business Analytics, Data Science, Generative AI, and other in-demand software tools tailored to meet current industry needs.</p>
+                    
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+                            <h3>ISO 9001:2015 Certified</h3>
+                            <p>Approved by STED Council ensuring credibility and nationwide recognition for our diploma certification programs.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                            <h3>Expert-Led Training</h3>
+                            <p>Learn from industry professionals with years of real-world experience in analytics and data science.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-briefcase"></i></div>
+                            <h3>100% Placement Support</h3>
+                            <p>Complete career guidance with mock interviews, hands-on projects, and direct placement assistance.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-globe-americas"></i></div>
+                            <h3>Global Internship</h3>
+                            <p>Opportunity for global internship with Gulf-based firms to gain international exposure.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                            <h3>Future-Ready Skills</h3>
+                            <p>Cutting-edge programs in Generative AI, Machine Learning, and advanced analytics tools.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-laptop-code"></i></div>
+                            <h3>Live Learning Experience</h3>
+                            <p>Interactive sessions with hands-on projects and real-time industry feedback.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="tools">
+                <div class="container">
+                    <h2 class="section-title">Technologies We Teach</h2>
+                    <p class="section-subtitle">Master the most in-demand analytics and data science tools</p>
+                    
+                    <div class="tools-grid">
+                        <div class="tool-item">
+                            <div class="tool-logo">EXCEL</div>
+                            <h4>Microsoft Excel</h4>
+                        </div>
+                        <div class="tool-item">
+                            <div class="tool-logo">PBI</div>
+                            <h4>Power BI</h4>
+                        </div>
+                        <div class="tool-item">
+                            <div class="tool-logo">TABLEAU</div>
+                            <h4>Tableau</h4>
+                        </div>
+                        <div class="tool-item">
+                            <div class="tool-logo">PYTHON</div>
+                            <h4>Python</h4>
+                        </div>
+                        <div class="tool-item">
+                            <div class="tool-logo">SQL</div>
+                            <h4>SQL Server</h4>
+                        </div>
+                        <div class="tool-item">
+                            <div class="tool-logo">ALTERYX</div>
+                            <h4>Alteryx</h4>
+                        </div>
+                        <div class="tool-item">
+                            <div class="tool-logo">QLIK</div>
+                            <h4>Qlik Sense</h4>
+                        </div>
+                        <div class="tool-item">
+                            <div class="tool-logo">SALESFORCE</div>
+                            <h4>Salesforce</h4>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="placement-partners">
+                <div class="container">
+                    <h2 class="section-title">Our Placement Partners</h2>
+                    <p class="section-subtitle">We collaborate with leading companies to provide excellent career opportunities for our students</p>
+                    
+                    <div class="partners-grid">
+                        <div class="partner-item">
+                            <img class="partner-logo" src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google">
+                        </div>
+                        <div class="partner-item">
+                            <img class="partner-logo" src="https://www.tcs.com/content/dam/global-tcs/en/images/who-we-are/brand-identity/tata-consultancy-services-logo.svg" alt="TCS">
+                        </div>
+                        <div class="partner-item">
+                            <img class="partner-logo" src="https://upload.wikimedia.org/wikipedia/commons/9/95/Infosys_logo.svg" alt="Infosys">
+                        </div>
+                        <div class="partner-item">
+                            <img class="partner-logo" src="https://upload.wikimedia.org/wikipedia/commons/e/ea/Wipro_Primary_Logo_Color_RGB.svg" alt="Wipro">
+                        </div>
+                        <div class="partner-item">
+                            <img class="partner-logo" src="https://upload.wikimedia.org/wikipedia/commons/c/c5/Cognizant_logo.svg" alt="Cognizant">
+                        </div>
+                        <div class="partner-item">
+                            <img class="partner-logo" src="https://upload.wikimedia.org/wikipedia/commons/a/ae/HCL_Technologies_logo.svg" alt="HCL Technologies">
+                        </div>
+                        <div class="partner-item">
+                            <img class="partner-logo" src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Tech_Mahindra_New_Logo.svg" alt="Tech Mahindra">
+                        </div>
+                        <div class="partner-item">
+                            <img class="partner-logo" src="https://upload.wikimedia.org/wikipedia/commons/b/b3/Capgemini_logo.svg" alt="Capgemini">
+                        </div>
+                        <div class="partner-item">
+                            <img class="partner-logo" src="https://upload.wikimedia.org/wikipedia/commons/1/14/EY_logo_2019.svg" alt="EY">
+                        </div>
+                        <div class="partner-item">
+                            <img class="partner-logo" src="https://upload.wikimedia.org/wikipedia/commons/4/44/Accenture_2020_logo.svg" alt="Accenture">
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="testimonials">
+                <div class="container">
+                    <h2 class="section-title">What Our Students Say</h2>
+                    <div class="slider-container">
+                        <div class="slider" id="slider">
+                            <!-- Duplicated content for infinite loop effect -->
+                            <div class="testimonial-card">
+                                <img src="https://randomuser.me/api/portraits/women/1.jpg" alt="Person 1">
+                                <p class="testimonial-text">"One of the best BI training institutes. Learned so much!"</p>
+                                <p class="testimonial-author">Jayiza CA</p>
+                                <p class="testimonial-role">Business Analyst</p>
+                            </div>
+                            <div class="testimonial-card">
+                                <img src="https://randomuser.me/api/portraits/men/2.jpg" alt="Person 2">
+                                <p class="testimonial-text">"The training transformed my career in just 3 months!"</p>
+                                <p class="testimonial-author">Rahul Menon</p>
+                                <p class="testimonial-role">Data Analyst</p>
+                            </div>
+                            <div class="testimonial-card">
+                                <img src="https://randomuser.me/api/portraits/women/3.jpg" alt="Person 3">
+                                <p class="testimonial-text">"Highly supportive instructors and great placements."</p>
+                                <p class="testimonial-author">Priya Nair</p>
+                                <p class="testimonial-role">BI Developer</p>
+                            </div>
+                            <div class="testimonial-card">
+                                <img src="https://randomuser.me/api/portraits/men/4.jpg" alt="Person 4">
+                                <p class="testimonial-text">"Fantastic curriculum with practical hands-on learning."</p>
+                                <p class="testimonial-author">Vikram Singh</p>
+                                <p class="testimonial-role">Data Engineer</p>
+                            </div>
+                            <div class="testimonial-card">
+                                <img src="https://randomuser.me/api/portraits/women/5.jpg" alt="Person 5">
+                                <p class="testimonial-text">"The projects helped me gain real industry skills."</p>
+                                <p class="testimonial-author">Aditi Sharma</p>
+                                <p class="testimonial-role">Data Scientist</p>
+                            </div>
+                            <div class="testimonial-card">
+                                <img src="https://randomuser.me/api/portraits/men/6.jpg" alt="Person 6">
+                                <p class="testimonial-text">"Best training experience I've ever had!"</p>
+                                <p class="testimonial-author">Karthik Rao</p>
+                                <p class="testimonial-role">ML Engineer</p>
+                            </div>
+                            <div class="testimonial-card">
+                                <img src="https://randomuser.me/api/portraits/women/7.jpg" alt="Person 7">
+                                <p class="testimonial-text">"Supportive mentors and amazing opportunities."</p>
+                                <p class="testimonial-author">Sneha Iyer</p>
+                                <p class="testimonial-role">Data Analyst</p>
+                            </div>
+                            <!-- Duplicated content -->
+                            <div class="testimonial-card">
+                                <img src="https://randomuser.me/api/portraits/women/1.jpg" alt="Person 1">
+                                <p class="testimonial-text">"One of the best BI training institutes. Learned so much!"</p>
+                                <p class="testimonial-author">Jayiza CA</p>
+                                <p class="testimonial-role">Business Analyst</p>
+                            </div>
+                            <div class="testimonial-card">
+                                <img src="https://randomuser.me/api/portraits/men/2.jpg" alt="Person 2">
+                                <p class="testimonial-text">"The training transformed my career in just 3 months!"</p>
+                                <p class="testimonial-author">Rahul Menon</p>
+                                <p class="testimonial-role">Data Analyst</p>
+                            </div>
+                            <div class="testimonial-card">
+                                <img src="https://randomuser.me/api/portraits/women/3.jpg" alt="Person 3">
+                                <p class="testimonial-text">"Highly supportive instructors and great placements."</p>
+                                <p class="testimonial-author">Priya Nair</p>
+                                <p class="testimonial-role">BI Developer</p>
+                            </div>
+                            <div class="testimonial-card">
+                                <img src="https://randomuser.me/api/portraits/men/4.jpg" alt="Person 4">
+                                <p class="testimonial-text">"Fantastic curriculum with practical hands-on learning."</p>
+                                <p class="testimonial-author">Vikram Singh</p>
+                                <p class="testimonial-role">Data Engineer</p>
+                            </div>
+                            <div class="testimonial-card">
+                                <img src="https://randomuser.me/api/portraits/women/5.jpg" alt="Person 5">
+                                <p class="testimonial-text">"The projects helped me gain real industry skills."</p>
+                                <p class="testimonial-author">Aditi Sharma</p>
+                                <p class="testimonial-role">Data Scientist</p>
+                            </div>
+                            <div class="testimonial-card">
+                                <img src="https://randomuser.me/api/portraits/men/6.jpg" alt="Person 6">
+                                <p class="testimonial-text">"Best training experience I've ever had!"</p>
+                                <p class="testimonial-author">Karthik Rao</p>
+                                <p class="testimonial-role">ML Engineer</p>
+                            </div>
+                            <div class="testimonial-card">
+                                <img src="https://randomuser.me/api/portraits/women/7.jpg" alt="Person 7">
+                                <p class="testimonial-text">"Supportive mentors and amazing opportunities."</p>
+                                <p class="testimonial-author">Sneha Iyer</p>
+                                <p class="testimonial-role">Data Analyst</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Courses Page -->
+        <div id="courses" class="page-content">
+            <section class="features">
+                <div class="container">
+                    <h2 class="section-title">Our Courses</h2>
+                    <p class="section-subtitle">Industry-relevant programs designed to launch your career in analytics</p>
+                    
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                            <h3>Business Analytics</h3>
+                            <p>Master Power BI, Tableau, and Excel for business intelligence and data visualization</p>
+                            <a href="#" class="cta-button" style="margin-top: 20px; padding: 10px 20px; display: inline-block;">Learn More</a>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                            <h3>Data Science</h3>
+                            <p>Comprehensive training in Python, Machine Learning, and Statistical Analysis</p>
+                            <a href="#" class="cta-button" style="margin-top: 20px; padding: 10px 20px; display: inline-block;">Learn More</a>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                            <h3>Generative AI</h3>
+                            <p>Cutting-edge program covering AI models, NLP, and deep learning techniques</p>
+                            <a href="#" class="cta-button" style="margin-top: 20px; padding: 10px 20px; display: inline-block;">Learn More</a>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-file-excel"></i></div>
+                            <h3>Advanced Excel</h3>
+                            <p>Master complex formulas, macros, pivot tables, and data analysis tools</p>
+                            <a href="#" class="cta-button" style="margin-top: 20px; padding: 10px 20px; display: inline-block;">Learn More</a>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-users"></i></div>
+                            <h3>Corporate Training</h3>
+                            <p>Customized programs for enterprises to upskill their workforce in analytics</p>
+                            <a href="#" class="cta-button" style="margin-top: 20px; padding: 10px 20px; display: inline-block;">Learn More</a>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                            <h3>Global Certification</h3>
+                            <p>Internationally recognized certifications in analytics and data science</p>
+                            <a href="#" class="cta-button" style="margin-top: 20px; padding: 10px 20px; display: inline-block;">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Contact Page -->
+        <div id="contact" class="page-content">
+            <section class="tools">
+                <div class="container">
+                    <h2 class="section-title">Contact Us</h2>
+                    <p class="section-subtitle">Reach out to start your journey in analytics</p>
+                    
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <h3>Our Location</h3>
+                            <p>ASquare Technologies<br>
+                            Infopark, Kakkanad<br>
+                            Kochi, Kerala - 682030</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-phone-alt"></i></div>
+                            <h3>Contact Info</h3>
+                            <p>Phone: +91 97873713650<br>
+                            Email: info@asquaretechnologiesweb.com<br>
+                            Hours: Mon-Sat, 9AM-6PM</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-comments"></i></div>
+                            <h3>Send a Message</h3>
+                            <form style="margin-top: 20px;">
+                                <input type="text" placeholder="Your Name" required>
+                                <input type="email" placeholder="Your Email" required>
+                                <textarea placeholder="Your Message" rows="4" required></textarea>
+                                <button class="cta-button" style="margin-top: 15px; width: 100%;">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-section">
+                <img class="logo-image" src="C:\Users\Dell\Desktop\asquare\Asquare logo-02.png" alt="ASquare Technologies Logo" style="height: 50px">
+                <p>Best Analytics Training Institute in Kochi providing industry-relevant programs and 100% placement support.</p>
+            </div>
+    
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#" onclick="showPage('home')">Home</a>
+                <a href="#" onclick="showPage('courses')">Courses</a>
+                <a href="#" onclick="showPage('about')">About Us</a>
+                <a href="#" onclick="showPage('blog')">Blog</a>
+                <a href="#" onclick="showPage('contact')">Contact</a>
+            </div>
+    
+            <div class="footer-section">
+                <h3>Courses</h3>
+                <a href="#">Professional Diploma in Data Analytics</a>
+                <a href="#">Professional Diploma in Business Analytics</a>
+                <a href="#">Certificate in Microsoft Power BI</a>
+                <a href="#">Certificate in Tableau Data Visualization</a>
+                <a href="#">Oracle Business Intelligence(OBIEE)</a>
+                <a href="#">Oracle SQL Basic and Advanced</a>
+                <a href="#">Oracle PLSQL Basic and Advanced</a>
+                <a href="#">Oracle Data Integrator(ODI)</a>
+                <a href="#">Certificate in Artificial Intelligence</a>
+                <a href="#">Professional Diploma in Data Science</a>
+            </div>
+    
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> ASquare Technologies<br>Infopark, Kakkanad<br>Kochi, Kerala - 682030</p>
+                <p><i class="fas fa-phone-alt"></i> +91 1234567890</p>
+                <p><i class="fas fa-envelope"></i> info@asqware.com</p>
+                <img src="C:\Users\Dell\Desktop\asquare\Location .png" alt="QR Code for ASquare Technologies Location" style="width: 100px; height: 100px; margin-top: 10px;">
+            </div>
+        </div>
+    
+        <div class="footer-bottom">
+            &copy; 2023 ASquare Technologies. All Rights Reserved.
+        </div>
+    </footer>
+    
+    <script>
+        // ---------------- Code Rain Animation ----------------
+        const codeRain = document.getElementById('codeRain');
+        const characters = 'ASQWARETECH1234567890{}[];:<>?/!@#$%^&*()';
+        
+        function createCodeLetter() {
+            const letter = document.createElement('div');
+            letter.className = 'code-letter';
+            letter.textContent = characters.charAt(Math.floor(Math.random() * characters.length));
+            letter.style.left = Math.random() * 100 + 'vw';
+            letter.style.animationDuration = (Math.random() * 5 + 3) + 's';
+            letter.style.opacity = Math.random() * 0.5 + 0.1;
+            letter.style.fontSize = (Math.random() * 10 + 12) + 'px';
+            codeRain.appendChild(letter);
+            
+            setTimeout(() => letter.remove(), 8000);
+        }
+        
+        for (let i = 0; i < 50; i++) {
+            setTimeout(createCodeLetter, i * 200);
+        }
+        
+        setInterval(createCodeLetter, 100);
+    
+        // ---------------- Page Navigation ----------------
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+            document.getElementById('navLinks').classList.remove('active');
+        }
+    
+        // ---------------- Mobile Menu Toggle ----------------
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+    
+        // ---------------- Testimonial Slider ----------------
+        const slider = document.getElementById("slider");
+        let scrollAmount = 0;
+        let slideSpeed = 1; // speed in px per frame
+        
+        function autoSlide() {
+            scrollAmount += slideSpeed;
+            if (scrollAmount >= slider.scrollWidth / 2) {
+                scrollAmount = 0; // reset for infinite loop
+            }
+            slider.style.transform = `translateX(-${scrollAmount}px)`;
+            requestAnimationFrame(autoSlide);
+        }
+        
+        autoSlide();
+    </script>
+</body>
+</html>
